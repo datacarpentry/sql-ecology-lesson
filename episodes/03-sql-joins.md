@@ -182,7 +182,7 @@ table by using a `LEFT OUTER JOIN` clause, or `LEFT JOIN` for short. The differe
 between the two JOINs can be visualized like so:
 
 ![
-Diagrams representing INNER JOIN and LEFT JOIN in SQLite
+Diagrams representing INNER JOIN and LEFT JOIN in SQL
 ](fig/sql-joins.png){
 alt='Diagrams representing INNER JOIN and LEFT JOIN each include two overlapping circles labeled A (left) and B (right). For INNER JOIN, the intersection of the two circles is filled in. The associated query is SELECT * FROM A JOIN B ON A.Key = B.Key. For LEFT JOIN, circle A, including its intersection with circle B, is filled in. The associated query is SELECT * FROM A LEFT JOIN B ON A.Key = B.Key.'
 }
@@ -412,7 +412,7 @@ below:
 | `TRIM(s)`          | Returns the string expression *s* without leading and trailing whitespace characters                                                  | 
 | `UPPER(s)`          | Returns the string expression *s* converted to uppercase                                                  | 
 
-Finally, some useful functions which are particular to SQLite are listed in the
+Finally, some useful functions which are available in DuckDB, but not all SQL engines, are listed in the
 table below:
 
 | Function  | Description                                                                     | 
