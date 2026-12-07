@@ -48,6 +48,23 @@ ON surveys.species_id = species.species_id;
 the `table.colname` format to tell the manager what column in which table we are
 referring to.
 
+:::::::::::::::::::::::::::::::::::::::::  callout
+
+### Definition: *Primary and Foreign Keys*
+
+In most cases, tables have some kind of "id" field so that an entire row can be referred to.
+This field is called a *primary key* and the values across the primary key's column should be unique and never NULL.
+In relational data modeling, we have a table for each kind of entity to reduce duplication.
+To refer to data of a different kind, we have another "id" field to store the key referring to a different table, this key is called a *foreign key*.
+Using "id" in the name for a  is a strong convention, but not required by SQL.
+
+It is not uncommon to have more than one field that are foreign keys, data that can be described as "events" usually have a few.
+In our example, a survey record is an event that takes place somewhere (a row in the `plots` data) and observes some species (a row in the `species` data).
+The survey record doesn't specify the name of the plot, any GIS data about it, yet refers to it every month storing only the small data of an integer key to the `plots` data.
+
+::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
 The output from using the `JOIN` clause will have columns from the first table plus the
 columns from the second table. For the above statement, the output will be a table
 that has the following column names:
