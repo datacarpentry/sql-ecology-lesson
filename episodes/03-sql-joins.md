@@ -27,11 +27,14 @@ Database tables are used to organize and group data by common characteristics or
 Often, we need to combine elements from separate tables into a single table or queries for analysis and visualization.
 A JOIN is a means for combining columns from multiple tables by using values common to each.
 
-The JOIN keyword combined with ON is used to combine fields from separate tables.
+A `JOIN` clause on its own will result in a cartesian product (also called a cross join in SQL), where each row in
+the first table is paired with each row in the second table.
 
-A `JOIN` clause on its own will result in a cross product, where each row in
-the first table is paired with each row in the second table. Usually this is not
-what is desired when combining two tables with data that is related in some way.
+![Illustration of the cartesian product A x B of two sets A={x,y,z} and B={1,2,3}](fig/Cartesian_Product_qtl1.svg)
+
+Usually this is not what is desired when combining two tables with data that is related in some way.
+
+The JOIN keyword combined with ON is used to combine fields from separate tables.
 
 For that, we need to tell the computer which columns provide the link between the two
 tables using the word `ON`.  What we want is to join the data with the same
