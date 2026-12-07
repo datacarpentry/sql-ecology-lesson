@@ -27,11 +27,14 @@ Database tables are used to organize and group data by common characteristics or
 Often, we need to combine elements from separate tables into a single table or queries for analysis and visualization.
 A JOIN is a means for combining columns from multiple tables by using values common to each.
 
-The JOIN keyword combined with ON is used to combine fields from separate tables.
+A `JOIN` clause on its own will result in a cartesian product (also called a cross join in SQL), where each row in
+the first table is paired with each row in the second table.
 
-A `JOIN` clause on its own will result in a cross product, where each row in
-the first table is paired with each row in the second table. Usually this is not
-what is desired when combining two tables with data that is related in some way.
+![Illustration of the cartesian product A x B of two sets A={x,y,z} and B={1,2,3}](fig/Cartesian_Product_qtl1.svg)
+
+Usually this is not what is desired when combining two tables with data that is related in some way.
+
+The JOIN keyword combined with ON is used to combine fields from separate tables.
 
 For that, we need to tell the computer which columns provide the link between the two
 tables using the word `ON`.  What we want is to join the data with the same
@@ -45,8 +48,25 @@ ON surveys.species_id = species.species_id;
 ```
 
 `ON` is like `WHERE`. It filters things out according to a test condition.  We use
-the `table.colname` format to tell the manager what column in which table we are
+the `table.colname` syntax to specify what column in which table we are
 referring to.
+
+:::::::::::::::::::::::::::::::::::::::::  callout
+
+### Definition: *Primary and Foreign Keys*
+
+In most cases, tables have some kind of "id" field so that an entire row can be referred to.
+This field is called a *primary key* and the values across the primary key's column should be unique and never NULL.
+In relational data modeling, we have a table for each kind of entity to reduce duplication.
+To refer to data of a different kind, we have another "id" field to store the key referring to a different table, this key is called a *foreign key*.
+Using "id" in the name for a  is a strong convention, but not required by SQL.
+
+It is not uncommon to have more than one field that are foreign keys, data that can be described as "events" usually have a few.
+In our example, a survey record is an event that takes place somewhere (a row in the `plots` data) and observes some species (a row in the `species` data).
+The survey record doesn't specify the name of the plot, any GIS data about it, yet refers to it every month storing only the small data of an integer key to the `plots` data.
+
+::::::::::::::::::::::::::::::::::::::::::::::::::
+
 
 The output from using the `JOIN` clause will have columns from the first table plus the
 columns from the second table. For the above statement, the output will be a table
@@ -162,7 +182,7 @@ table by using a `LEFT OUTER JOIN` clause, or `LEFT JOIN` for short. The differe
 between the two JOINs can be visualized like so:
 
 ![
-Diagrams representing INNER JOIN and LEFT JOIN in SQLite
+Diagrams representing INNER JOIN and LEFT JOIN in SQL
 ](fig/sql-joins.png){
 alt='Diagrams representing INNER JOIN and LEFT JOIN each include two overlapping circles labeled A (left) and B (right). For INNER JOIN, the intersection of the two circles is filled in. The associated query is SELECT * FROM A JOIN B ON A.Key = B.Key. For LEFT JOIN, circle A, including its intersection with circle B, is filled in. The associated query is SELECT * FROM A LEFT JOIN B ON A.Key = B.Key.'
 }
@@ -392,7 +412,7 @@ below:
 | `TRIM(s)`          | Returns the string expression *s* without leading and trailing whitespace characters                                                  | 
 | `UPPER(s)`          | Returns the string expression *s* converted to uppercase                                                  | 
 
-Finally, some useful functions which are particular to SQLite are listed in the
+Finally, some useful functions which are available in DuckDB, but not all SQL engines, are listed in the
 table below:
 
 | Function  | Description                                                                     | 
