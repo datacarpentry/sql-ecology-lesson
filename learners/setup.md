@@ -25,17 +25,9 @@ See the
 
 ### Software
 
-Download **DB Browser for SQLite** for your operating system
-from [https://sqlitebrowser.org/dl/](https://sqlitebrowser.org/dl/).
-**DB Browser for SQLite** is a visual tool to create, edit, and
-query **SQLite** databases. **SQLite** is included with **DB Browser
-for SQLite**, so it does not have to be installed separately.
-
-- There are a few options for Windows, but most modern computers can use the `Standard installer for 64-bit Windows` version
-  - The `.zip (no installer)` version can be run directly from the folder, after extracting the contents of the zip file. It will not show up in the `Start` menu.
-- There are also two options for macOS. Most people should use the `DB Browser for SQLite (Universal)` installer.
-
-Launch **DB Browser for SQLite** to confirm that the installation was successful.
+You will need a modern browser to run the [DuckDB Web Shell](shell.duckdb.org/)
+which is software enabling you to create, edit, and query datafiles, including
+SQLite databases. You will also need a live internet connection to load the webpage for the shell.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -44,8 +36,7 @@ Launch **DB Browser for SQLite** to confirm that the installation was successful
 ### Am I ready?
 
 The [first lesson episode](episodes/00-sql-introduction.md) has instructions
-on loading the data in DB Browser. To test your setup, you can follow the instructions for importing your data into DB Browser under the sections [Relational
-Databases](../episodes/00-sql-introduction.md#relational-databases) or [Import](../episodes/00-sql-introduction.md#import).
+on loading the data. To test your setup, you can follow the instructions for importing your data into DB Browser under the [Import](../episodes/00-sql-introduction.md#import).
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
