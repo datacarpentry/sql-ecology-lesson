@@ -44,9 +44,9 @@ JOIN species
 ON surveys.species_id = species.species_id;
 ```
 
-`ON` is like `WHERE`. It filters things out according to a test condition.  We use
-the `table.colname` format to tell the manager what column in which table we are
-referring to.
+In this join, `ON` keeps pairs of rows whose species IDs match. The
+`table.colname` format makes clear which table each column comes from:
+`surveys.species_id` is from `surveys` and `species.species_id` is from `species`.
 
 The output from using the `JOIN` clause will have columns from the first table plus the
 columns from the second table. For the above statement, the output will be a table
@@ -58,10 +58,9 @@ that has the following column names:
 | 96        | 8                                                                               | 20  | 1997      | 12       | **DM**           | M   | 36              | 41     | **DM**           | Dipodomys | merriami | Rodent | 
 | ...       |                                                                                 |     |           |          |            |     |                 |        |            |           |          |        | 
 
-Alternatively, we can use the word `USING`, as a short-hand. `USING` only
-works on columns which share the same name. In this case we are
-telling the manager that we want to combine `surveys` with `species` and that
-the common column is `species_id`.
+When the join columns have the same name in both tables, we can use
+`USING` as shorthand. Here, `USING (species_id)` matches rows from
+`surveys` and `species` with the same species ID.
 
 ```sql
 SELECT *
