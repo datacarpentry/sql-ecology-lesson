@@ -139,7 +139,7 @@ species captured, ordered by the count:
 SELECT species_id, COUNT(*)
 FROM surveys
 GROUP BY species_id
-ORDER BY COUNT(species_id);
+ORDER BY COUNT(*);
 ```
 
 ## Aliases
@@ -189,10 +189,10 @@ For example, we can request to only return information
 about species with a count higher than 10:
 
 ```sql
-SELECT species_id, COUNT(species_id)
+SELECT species_id, COUNT(*)
 FROM surveys
 GROUP BY species_id
-HAVING COUNT(species_id) > 10;
+HAVING COUNT(*) > 10;
 ```
 
 The `HAVING` keyword works exactly like the `WHERE` keyword, but uses
@@ -200,11 +200,11 @@ aggregate functions instead of database fields to filter.
 
 You can use the `AS` keyword to assign an alias to a column or table, and refer
 to that alias in the `HAVING` clause.
-For example, in the above query, we can call the `COUNT(species_id)` by
+For example, in the above query, we can call `COUNT(*)` by
 another name, like `occurrences`. This can be written this way:
 
 ```sql
-SELECT species_id, COUNT(species_id) AS occurrences
+SELECT species_id, COUNT(*) AS occurrences
 FROM surveys
 GROUP BY species_id
 HAVING occurrences > 10;
